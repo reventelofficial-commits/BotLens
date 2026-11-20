@@ -1,4 +1,5 @@
 node_modules/
-.env
-data/*.sqlite*
 .DS_Store
+.env
+data/*.tmp
+views/*.tmp

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Content Admin</title>
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Content Admin</h1>
+    <div class="actions">
+      <span id="status" class="status" aria-live="polite"></span>
+      <a class="link" href="/" target="_blank" rel="noopener">View site ↗</a>
+      <button id="save" class="btn" disabled>Save changes</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <form id="form" class="editor" autocomplete="off">
+      <p class="hint">Loading…</p>
+    </form>
+
+    <aside class="preview">
+      <div class="tabs">
+        <button type="button" data-as="browser" class="active">Browser</button>
+        <button type="button" data-as="google">Google</button>
+        <button type="button" data-as="facebook">Facebook</button>
+      </div>
+      <iframe id="preview" title="Preview" src="/?as=browser"></iframe>
+      <p class="hint">Preview shows the saved version. Save to update it.</p>
+    </aside>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
