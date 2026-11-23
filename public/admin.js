@@ -48,6 +48,11 @@ const SCHEMA = [
     note: 'Shown when someone shares the link on Facebook or Messenger. Keep it true to the page.',
     fields: [['title', 'Title'], ['description', 'Description', 'textarea'], ['image', 'Image URL (1200 × 630)']],
   },
+  {
+    key: 'tracking', title: 'Facebook Pixel',
+    note: 'Paste the Pixel ID from Meta Events Manager (digits only). Leave empty to turn the pixel off. Tracks PageView on every visit.',
+    fields: [['metaPixelId', 'Meta Pixel ID']],
+  },
   { key: 'footer', title: 'Footer', fields: [['text', 'Footer text']] },
 ];
 

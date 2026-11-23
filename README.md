@@ -19,19 +19,23 @@ is served its own HTML file:
 ## Run
 
 ```sh
-ADMIN_PASSWORD=your-secret npm start
+cp .env.example .env   # then set ADMIN_PASSWORD in .env
+npm start
 ```
+
+Settings are read from `.env` (not committed). Variables set in the real
+environment, e.g. on a hosting provider, take priority over `.env`.
 
 - Site: http://localhost:3000
 - Admin (back office): http://localhost:3000/admin — user `admin`, password = `ADMIN_PASSWORD`
 
 Without `ADMIN_PASSWORD` the site still runs, but `/admin` is turned off.
-Change the username with `ADMIN_USER=...`.
+Change the username with `ADMIN_USER=...` in `.env`.
 
 ## Admin
 
 Edit every text on the page (headline, features, demo, specs, price, colours,
-FAQ, Facebook preview), add/remove/reorder items, and click **Save** (or Cmd+S).
+FAQ, Facebook preview, Facebook Pixel ID), add/remove/reorder items, and click **Save** (or Cmd+S).
 Changes go live immediately. The right side previews the page.
 
 Login uses HTTP Basic Auth, which sends the password with every request, so put

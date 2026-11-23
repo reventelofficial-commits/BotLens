@@ -18,6 +18,14 @@ const str = (v, max = 2000) => (typeof v === 'string' ? v.slice(0, max) : '');
 const list = (v, fn, max = 50) => (Array.isArray(v) ? v.slice(0, max).map(fn) : []);
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const HEX = /^#[0-9a-f]{3,8}$/i;
+// Meta Pixel IDs are digits only. Checked strictly because the ID goes inside a <script>.
+const PIXEL_ID = /^\d{5,20}$/;
+
+function cleanPixelId(v) {
+  const id = str(v, 40).trim();
+  if (id && !PIXEL_ID.test(id)) throw new Error('Meta Pixel ID must be digits only (e.g. 1126140270304659)');
+  return id;
+}
 
 function clean(input) {
   const c = obj(input);
@@ -56,6 +64,7 @@ function clean(input) {
     },
     facebook: { title: str(fb.title, 200), description: str(fb.description, 500), image: str(fb.image, 500) },
     footer: { text: str(obj(c.footer).text, 300) },
+    tracking: { metaPixelId: cleanPixelId(obj(c.tracking).metaPixelId) },
   };
 }
 

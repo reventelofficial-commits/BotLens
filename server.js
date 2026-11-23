@@ -10,6 +10,14 @@
 //   /api/content  GET / PUT the content as JSON (password protected)
 //   anything else static files from public/
 
+// Load settings (ADMIN_PASSWORD, ADMIN_USER, PORT) from .env if the file exists.
+// Real environment variables win over .env, so a host's settings still apply.
+try {
+  process.loadEnvFile();
+} catch (err) {
+  if (err.code !== 'ENOENT') throw err;
+}
+
 const http = require('http');
 const fs = require('fs'); // File System
 const path = require('path');

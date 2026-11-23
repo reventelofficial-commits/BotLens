@@ -18,6 +18,30 @@ const GLASSES = `
   <rect class="frame" x="224" y="36" width="140" height="96" rx="38" stroke-width="10" fill="url(#lens)"/>
   <path class="frame" d="M176 66 Q200 48 224 66" stroke-width="9" fill="none"/>`;
 
+// Meta Pixel snippet. The ID is set in /admin; content.js only allows digits,
+// so it is safe to put inside the script. No ID = no pixel.
+function metaPixel(id) {
+  if (!/^\d+$/.test(id || '')) return '';
+  return `  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '${id}');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=${id}&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+`;
+}
+
 module.exports = function renderPage(c, visitor = 'browser') {
   const price = formatPrice(c.preorder.price, c.preorder.currency);
   const firstColour = c.preorder.colours[0];
@@ -65,23 +89,7 @@ ${jsonForScript(structuredData)}
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1126140270304659');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1126140270304659&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
+${metaPixel(c.tracking && c.tracking.metaPixelId)}
 
   <link rel="stylesheet" href="/styles.css">
 </head>
