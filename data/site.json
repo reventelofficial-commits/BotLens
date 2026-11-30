@@ -1,0 +1,556 @@
+{
+  "active": 3,
+  "siteUrl": "",
+  "button": {
+    "id": "8dce9e9a",
+    "show": true,
+    "text": "ติดต่อเรา",
+    "url": "",
+    "label": "main",
+    "style": "solid",
+    "effect": "none",
+    "color": "#16a34a",
+    "textColor": "",
+    "event": "Lead"
+  },
+  "tracking": {
+    "pixels": [
+      "1126140270304659"
+    ],
+    "capiTest": "",
+    "capiStatus": {}
+  },
+  "slots": [
+    {
+      "n": 1,
+      "name": "Halo Vision",
+      "type": "product",
+      "sale": {
+        "sections": [
+          {
+            "id": "5450404d",
+            "kind": "logo",
+            "show": true,
+            "image": "",
+            "size": "m"
+          },
+          {
+            "id": "af0f22d1",
+            "kind": "duo",
+            "show": true,
+            "layout": "row",
+            "a": {
+              "id": "3a0087fa",
+              "show": true,
+              "text": "สั่งซื้อ",
+              "url": "",
+              "label": "order",
+              "style": "solid",
+              "effect": "none",
+              "color": "",
+              "textColor": "",
+              "event": "Lead"
+            },
+            "b": {
+              "id": "a563d228",
+              "show": true,
+              "text": "ติดต่อ LINE",
+              "url": "",
+              "label": "line",
+              "style": "solid",
+              "effect": "none",
+              "color": "",
+              "textColor": "",
+              "event": "Lead"
+            }
+          },
+          {
+            "id": "aeb35c45",
+            "kind": "hero",
+            "show": true,
+            "title": "ชื่อร้านหรือสินค้าของคุณ",
+            "status": "เปิดรับออเดอร์ทุกวัน"
+          },
+          {
+            "id": "b3e21b42",
+            "kind": "image",
+            "show": true,
+            "image": "",
+            "url": "",
+            "label": "",
+            "event": "Lead"
+          },
+          {
+            "id": "8154fc3b",
+            "kind": "main",
+            "show": true
+          },
+          {
+            "id": "b4a6d247",
+            "kind": "grid",
+            "show": true,
+            "mode": "grid",
+            "title": "สินค้าแนะนำ",
+            "desc": "",
+            "cols": 2,
+            "event": "ViewContent",
+            "items": [
+              {
+                "image": "",
+                "caption": "สินค้า 1",
+                "sub": "",
+                "url": ""
+              },
+              {
+                "image": "",
+                "caption": "สินค้า 2",
+                "sub": "",
+                "url": ""
+              }
+            ]
+          },
+          {
+            "id": "75a1d4e9",
+            "kind": "reviews",
+            "show": true,
+            "title": "รีวิวจากลูกค้า",
+            "showCount": 3,
+            "items": [
+              {
+                "image": "",
+                "name": "ลูกค้า A",
+                "stars": 5,
+                "text": "บริการดีมาก แนะนำเลย"
+              }
+            ]
+          },
+          {
+            "id": "263b7696",
+            "kind": "text",
+            "show": true,
+            "text": "ที่อยู่ร้าน · เวลาทำการ",
+            "size": "small",
+            "align": "center"
+          }
+        ]
+      },
+      "line": {
+        "logo": "",
+        "heading": "โปรดเปิด LINE แล้วดำเนินการต่อ",
+        "green": {
+          "text": "เปิด LINE",
+          "url": "",
+          "event": "Contact"
+        },
+        "white": {
+          "text": "ดาวน์โหลด LINE",
+          "url": "https://line.me/download",
+          "event": "Lead"
+        }
+      },
+      "links": {
+        "avatar": "",
+        "name": "ชื่อของคุณ",
+        "bio": "คำอธิบายสั้น ๆ",
+        "slides": [],
+        "buttons": [
+          {
+            "id": "315e9a5e",
+            "show": true,
+            "text": "ปุ่มที่ 1",
+            "url": "",
+            "label": "",
+            "style": "solid",
+            "effect": "none",
+            "color": "",
+            "textColor": "",
+            "event": "Lead"
+          },
+          {
+            "id": "422b3c2a",
+            "show": true,
+            "text": "ปุ่มที่ 2",
+            "url": "",
+            "label": "",
+            "style": "outline",
+            "effect": "none",
+            "color": "",
+            "textColor": "",
+            "event": "Lead"
+          }
+        ],
+        "footer": ""
+      },
+      "html": {
+        "code": "<main style=\"max-width:480px;margin:40px auto;padding:0 20px;text-align:center\">\n  <h1>Hello</h1>\n  <p>Write your own HTML here. Put the main button anywhere with:</p>\n  {{button}}\n</main>\n"
+      },
+      "theme": {
+        "id": 0,
+        "bg": "",
+        "text": "",
+        "bgImage": ""
+      },
+      "meta": {
+        "lang": "th",
+        "title": "",
+        "ogTitle": "",
+        "ogDesc": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "n": 2,
+      "name": "หน้า LINE",
+      "type": "line",
+      "sale": {
+        "sections": [
+          {
+            "id": "df51721e",
+            "kind": "logo",
+            "show": true,
+            "image": "",
+            "size": "m"
+          },
+          {
+            "id": "a8cd60c4",
+            "kind": "duo",
+            "show": true,
+            "layout": "row",
+            "a": {
+              "id": "4d107623",
+              "show": true,
+              "text": "สั่งซื้อ",
+              "url": "",
+              "label": "order",
+              "style": "solid",
+              "effect": "none",
+              "color": "",
+              "textColor": "",
+              "event": "Lead"
+            },
+            "b": {
+              "id": "ca603e54",
+              "show": true,
+              "text": "ติดต่อ LINE",
+              "url": "",
+              "label": "line",
+              "style": "solid",
+              "effect": "none",
+              "color": "",
+              "textColor": "",
+              "event": "Lead"
+            }
+          },
+          {
+            "id": "618bb058",
+            "kind": "hero",
+            "show": true,
+            "title": "ชื่อร้านหรือสินค้าของคุณ",
+            "status": "เปิดรับออเดอร์ทุกวัน"
+          },
+          {
+            "id": "f860b094",
+            "kind": "image",
+            "show": true,
+            "image": "",
+            "url": "",
+            "label": "",
+            "event": "Lead"
+          },
+          {
+            "id": "f354023d",
+            "kind": "main",
+            "show": true
+          },
+          {
+            "id": "456cfc11",
+            "kind": "grid",
+            "show": true,
+            "mode": "grid",
+            "title": "สินค้าแนะนำ",
+            "desc": "",
+            "cols": 2,
+            "event": "ViewContent",
+            "items": [
+              {
+                "image": "",
+                "caption": "สินค้า 1",
+                "sub": "",
+                "url": ""
+              },
+              {
+                "image": "",
+                "caption": "สินค้า 2",
+                "sub": "",
+                "url": ""
+              }
+            ]
+          },
+          {
+            "id": "47c4c5d6",
+            "kind": "reviews",
+            "show": true,
+            "title": "รีวิวจากลูกค้า",
+            "showCount": 3,
+            "items": [
+              {
+                "image": "",
+                "name": "ลูกค้า A",
+                "stars": 5,
+                "text": "บริการดีมาก แนะนำเลย"
+              }
+            ]
+          },
+          {
+            "id": "56710bbb",
+            "kind": "text",
+            "show": true,
+            "text": "ที่อยู่ร้าน · เวลาทำการ",
+            "size": "small",
+            "align": "center"
+          }
+        ]
+      },
+      "line": {
+        "logo": "",
+        "heading": "โปรดเปิด LINE แล้วดำเนินการต่อ",
+        "green": {
+          "text": "เปิด LINE",
+          "url": "",
+          "event": "Contact"
+        },
+        "white": {
+          "text": "ดาวน์โหลด LINE",
+          "url": "https://line.me/download",
+          "event": "Lead"
+        }
+      },
+      "links": {
+        "avatar": "",
+        "name": "ชื่อของคุณ",
+        "bio": "คำอธิบายสั้น ๆ",
+        "slides": [],
+        "buttons": [
+          {
+            "id": "d8ffa0cd",
+            "show": true,
+            "text": "ปุ่มที่ 1",
+            "url": "",
+            "label": "",
+            "style": "solid",
+            "effect": "none",
+            "color": "",
+            "textColor": "",
+            "event": "Lead"
+          },
+          {
+            "id": "ab3902f6",
+            "show": true,
+            "text": "ปุ่มที่ 2",
+            "url": "",
+            "label": "",
+            "style": "outline",
+            "effect": "none",
+            "color": "",
+            "textColor": "",
+            "event": "Lead"
+          }
+        ],
+        "footer": ""
+      },
+      "html": {
+        "code": "<main style=\"max-width:480px;margin:40px auto;padding:0 20px;text-align:center\">\n  <h1>Hello</h1>\n  <p>Write your own HTML here. Put the main button anywhere with:</p>\n  {{button}}\n</main>\n"
+      },
+      "theme": {
+        "id": 4,
+        "bg": "",
+        "text": "",
+        "bgImage": ""
+      },
+      "meta": {
+        "lang": "th",
+        "title": "",
+        "ogTitle": "",
+        "ogDesc": "",
+        "ogImage": ""
+      }
+    },
+    {
+      "n": 3,
+      "name": "หน้ารวมลิงก์",
+      "type": "links",
+      "sale": {
+        "sections": [
+          {
+            "id": "a3716609",
+            "kind": "logo",
+            "show": true,
+            "image": "",
+            "size": "m"
+          },
+          {
+            "id": "aeb962d5",
+            "kind": "duo",
+            "show": true,
+            "layout": "row",
+            "a": {
+              "id": "e11be799",
+              "show": true,
+              "text": "สั่งซื้อ",
+              "url": "",
+              "label": "order",
+              "style": "solid",
+              "effect": "none",
+              "color": "",
+              "textColor": "",
+              "event": "Lead"
+            },
+            "b": {
+              "id": "2393c7fb",
+              "show": true,
+              "text": "ติดต่อ LINE",
+              "url": "",
+              "label": "line",
+              "style": "solid",
+              "effect": "none",
+              "color": "",
+              "textColor": "",
+              "event": "Lead"
+            }
+          },
+          {
+            "id": "da805400",
+            "kind": "hero",
+            "show": true,
+            "title": "ชื่อร้านหรือสินค้าของคุณ",
+            "status": "เปิดรับออเดอร์ทุกวัน"
+          },
+          {
+            "id": "0c57cd80",
+            "kind": "image",
+            "show": true,
+            "image": "",
+            "url": "",
+            "label": "",
+            "event": "Lead"
+          },
+          {
+            "id": "15305d70",
+            "kind": "main",
+            "show": true
+          },
+          {
+            "id": "6a2cfa20",
+            "kind": "grid",
+            "show": true,
+            "mode": "grid",
+            "title": "สินค้าแนะนำ",
+            "desc": "",
+            "cols": 2,
+            "event": "ViewContent",
+            "items": [
+              {
+                "image": "",
+                "caption": "สินค้า 1",
+                "sub": "",
+                "url": ""
+              },
+              {
+                "image": "",
+                "caption": "สินค้า 2",
+                "sub": "",
+                "url": ""
+              }
+            ]
+          },
+          {
+            "id": "8c190db1",
+            "kind": "reviews",
+            "show": true,
+            "title": "รีวิวจากลูกค้า",
+            "showCount": 3,
+            "items": [
+              {
+                "image": "",
+                "name": "ลูกค้า A",
+                "stars": 5,
+                "text": "บริการดีมาก แนะนำเลย"
+              }
+            ]
+          },
+          {
+            "id": "11c599cd",
+            "kind": "text",
+            "show": true,
+            "text": "ที่อยู่ร้าน · เวลาทำการ",
+            "size": "small",
+            "align": "center"
+          }
+        ]
+      },
+      "line": {
+        "logo": "",
+        "heading": "โปรดเปิด LINE แล้วดำเนินการต่อ",
+        "green": {
+          "text": "เปิด LINE",
+          "url": "",
+          "event": "Contact"
+        },
+        "white": {
+          "text": "ดาวน์โหลด LINE",
+          "url": "https://line.me/download",
+          "event": "Lead"
+        }
+      },
+      "links": {
+        "avatar": "",
+        "name": "ชื่อของคุณ",
+        "bio": "คำอธิบายสั้น ๆ",
+        "slides": [],
+        "buttons": [
+          {
+            "id": "a1b27bad",
+            "show": true,
+            "text": "ปุ่มที่ 1",
+            "url": "",
+            "label": "",
+            "style": "solid",
+            "effect": "none",
+            "color": "",
+            "textColor": "",
+            "event": "Lead"
+          },
+          {
+            "id": "7ebccfa5",
+            "show": true,
+            "text": "ปุ่มที่ 2",
+            "url": "",
+            "label": "",
+            "style": "outline",
+            "effect": "none",
+            "color": "",
+            "textColor": "",
+            "event": "Lead"
+          }
+        ],
+        "footer": ""
+      },
+      "html": {
+        "code": "<main style=\"max-width:480px;margin:40px auto;padding:0 20px;text-align:center\">\n  <h1>Hello</h1>\n  <p>Write your own HTML here. Put the main button anywhere with:</p>\n  {{button}}\n</main>\n"
+      },
+      "theme": {
+        "id": 1,
+        "bg": "",
+        "text": "",
+        "bgImage": ""
+      },
+      "meta": {
+        "lang": "th",
+        "title": "",
+        "ogTitle": "",
+        "ogDesc": "",
+        "ogImage": ""
+      }
+    }
+  ]
+}

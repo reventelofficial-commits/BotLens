@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Content Admin</title>
+  <title>Product page · BotLens Admin</title>
   <link rel="stylesheet" href="/admin.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>Content Admin</h1>
+    <h1><a class="link" href="/admin">← Admin</a> · Product page (Halo Vision)</h1>
     <div class="actions">
       <span id="status" class="status" aria-live="polite"></span>
       <a class="link" href="/" target="_blank" rel="noopener">View site ↗</a>
@@ -23,13 +23,8 @@
     </form>
 
     <aside class="preview">
-      <div class="tabs">
-        <button type="button" data-as="browser" class="active">Browser</button>
-        <button type="button" data-as="google">Google</button>
-        <button type="button" data-as="facebook">Facebook</button>
-      </div>
-      <iframe id="preview" title="Preview" src="/?as=browser"></iframe>
-      <p class="hint">Preview shows the saved version. Save to update it.</p>
+      <iframe id="preview" title="Preview" src="/admin/preview?n=product"></iframe>
+      <p class="hint">Preview shows the saved version. Save to update it. Make it live from a page slot in <a href="/admin">Admin</a> with the type "Product page".</p>
     </aside>
   </div>
 

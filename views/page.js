@@ -5,6 +5,7 @@
 // - Google reads the content, title, description and JSON-LD structured data.
 // - Facebook reads the og: tags to build the share / ad preview card.
 const { esc, jsonForScript, formatPrice } = require('./escape');
+const { pixelSnippet } = require('./tracking');
 
 const GLASSES = `
   <defs>
@@ -18,31 +19,9 @@ const GLASSES = `
   <rect class="frame" x="224" y="36" width="140" height="96" rx="38" stroke-width="10" fill="url(#lens)"/>
   <path class="frame" d="M176 66 Q200 48 224 66" stroke-width="9" fill="none"/>`;
 
-// Meta Pixel snippet. The ID is set in /admin; content.js only allows digits,
-// so it is safe to put inside the script. No ID = no pixel.
-function metaPixel(id) {
-  if (!/^\d+$/.test(id || '')) return '';
-  return `  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '${id}');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=${id}&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
-`;
-}
-
-module.exports = function renderPage(c, visitor = 'browser') {
+// opts.pixels: Pixel IDs from data/site.json (shared by every page type).
+// opts.preview: admin preview, so no Pixel and no stats beacons.
+module.exports = function renderPage(c, visitor = 'browser', { pixels = [], preview = false } = {}) {
   const price = formatPrice(c.preorder.price, c.preorder.currency);
   const firstColour = c.preorder.colours[0];
   const firstDemo = c.demo.items[0];
@@ -89,11 +68,11 @@ ${jsonForScript(structuredData)}
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-${metaPixel(c.tracking && c.tracking.metaPixelId)}
+${preview ? '' : pixelSnippet(pixels)}
 
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body data-visitor="${esc(visitor)}"${firstColour ? ` style="--frame:${firstColour.hex}"` : ''}>
+<body data-visitor="${esc(visitor)}"${preview ? ' data-preview="1"' : ''}${firstColour ? ` style="--frame:${firstColour.hex}"` : ''}>
   <nav class="nav">
     <a href="#" class="logo">${esc(c.site.name)}</a>
     <div class="nav-links">
@@ -172,7 +151,7 @@ ${metaPixel(c.tracking && c.tracking.metaPixelId)}
           ${c.preorder.colours.map((col, i) => `
           <button class="swatch${i === 0 ? ' active' : ''}" style="--c:${col.hex}" data-name="${esc(col.name)}" aria-label="${esc(col.name)}"></button>`).join('')}
         </div>` : ''}
-        <button class="btn" id="reserve">${esc(c.preorder.button)}</button>
+        <button class="btn" id="reserve" data-ev="InitiateCheckout" data-label="reserve">${esc(c.preorder.button)}</button>
         <p class="note" id="reserve-note" hidden>This is a mock-up. No order was placed.</p>
       </div>
     </section>
@@ -192,6 +171,7 @@ ${metaPixel(c.tracking && c.tracking.metaPixelId)}
   </footer>
 
   <script src="/app.js"></script>
+  <script src="/track.js"></script>
 </body>
 </html>
 `;
