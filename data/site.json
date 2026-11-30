@@ -1,5 +1,5 @@
 {
-  "active": 3,
+  "active": 1,
   "siteUrl": "",
   "button": {
     "id": "8dce9e9a",
@@ -312,7 +312,7 @@
         ]
       },
       "line": {
-        "logo": "",
+        "logo": "/uploads/11f54effcfe11a08.webp",
         "heading": "โปรดเปิด LINE แล้วดำเนินการต่อ",
         "green": {
           "text": "เปิด LINE",
