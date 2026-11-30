@@ -48,11 +48,6 @@ const SCHEMA = [
     note: 'Shown when someone shares the link on Facebook or Messenger. Keep it true to the page.',
     fields: [['title', 'Title'], ['description', 'Description', 'textarea'], ['image', 'Image URL (1200 × 630)']],
   },
-  {
-    key: 'tracking', title: 'Facebook Pixel',
-    note: 'Paste the Pixel ID from Meta Events Manager (digits only). Leave empty to turn the pixel off. Tracks PageView on every visit.',
-    fields: [['metaPixelId', 'Meta Pixel ID']],
-  },
   { key: 'footer', title: 'Footer', fields: [['text', 'Footer text']] },
 ];
 
@@ -191,14 +186,6 @@ document.addEventListener('keydown', (e) => {
 // Warn before leaving with unsaved changes.
 window.addEventListener('beforeunload', (e) => {
   if (dirty) e.preventDefault();
-});
-
-// Preview tabs: show the page each visitor type gets.
-document.querySelectorAll('.tabs button').forEach((btn, _, all) => {
-  btn.addEventListener('click', () => {
-    all.forEach((b) => b.classList.toggle('active', b === btn));
-    preview.src = `/?as=${btn.dataset.as}`;
-  });
 });
 
 load().catch((err) => setStatus(err.message, 'error'));

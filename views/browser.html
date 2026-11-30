@@ -51,11 +51,8 @@
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1126140270304659');
-  fbq('track', 'PageView');
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1126140270304659&ev=PageView&noscript=1"
-  /></noscript>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1126140270304659&ev=PageView&noscript=1"></noscript>
   <!-- End Meta Pixel Code -->
 
 
@@ -196,7 +193,7 @@ Tarte Tatin → Caramelised apple tart</div>
           <button class="swatch" style="--c:#e5e7eb" data-name="Frost" aria-label="Frost"></button>
           <button class="swatch" style="--c:#7c3aed" data-name="Violet" aria-label="Violet"></button>
         </div>
-        <button class="btn" id="reserve">Reserve my pair</button>
+        <button class="btn" id="reserve" data-ev="InitiateCheckout" data-label="reserve">Reserve my pair</button>
         <p class="note" id="reserve-note" hidden>This is a mock-up. No order was placed.</p>
       </div>
     </section>
@@ -224,5 +221,6 @@ Tarte Tatin → Caramelised apple tart</div>
   </footer>
 
   <script src="/app.js"></script>
+  <script src="/track.js"></script>
 </body>
 </html>

@@ -3,3 +3,6 @@ node_modules/
 .env
 data/*.tmp
 views/*.tmp
+# Conversions API token and visit stats stay on the server
+data/secrets.json
+data/stats.json

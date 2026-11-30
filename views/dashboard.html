@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>BotLens</title>
+  <link rel="stylesheet" href="/dash.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <a class="brand" href="#/overview" aria-label="BotLens">
+        <span class="lens" aria-hidden="true"></span>
+        <span class="brand-name">Bot<b>Lens</b></span>
+      </a>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-foot">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="th">ไทย</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <h1 id="page-title" class="page-title"></h1>
+        <div class="top-actions">
+          <span id="status" class="status" aria-live="polite"></span>
+          <a id="live-chip" class="live-chip" href="/" target="_blank" rel="noopener"></a>
+        </div>
+      </header>
+      <main id="view" class="view">
+        <div class="skeleton" aria-hidden="true"><div></div><div></div><div></div></div>
+      </main>
+    </div>
+  </div>
+  <script src="/dash.js"></script>
+</body>
+</html>
