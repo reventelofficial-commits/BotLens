@@ -1,226 +1,721 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Halo Vision — AI glasses that see what you see</title>
+  <title>Verdant Grove Botanical Garden — Gardens, glasshouses and trails in Chiang Mai</title>
 
   <!-- Google -->
-  <meta name="description" content="Halo Vision are lightweight smart glasses with a built-in AI assistant: live translation, visual search, memory recall and turn-by-turn directions, right in your view.">
+  <meta name="description" content="Verdant Grove is a 40-acre botanical garden in Chiang Mai with tropical glasshouses, an orchid house, a lotus pond, forest trails and seasonal events. Plan your visit and book tickets online.">
   <link rel="canonical" href="https://example.com/">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1f3a2b">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Halo Vision",
-  "description": "Halo Vision are lightweight smart glasses with a built-in AI assistant: live translation, visual search, memory recall and turn-by-turn directions, right in your view.",
-  "brand": {
-    "@type": "Brand",
-    "name": "Halo Vision"
-  },
+  "@type": ["TouristAttraction", "Park"],
+  "name": "Verdant Grove Botanical Garden",
+  "description": "A 40-acre botanical garden in Chiang Mai with tropical glasshouses, an orchid house, a lotus pond, forest trails and seasonal events.",
   "url": "https://example.com/",
-  "offers": {
-    "@type": "Offer",
-    "price": "399",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/PreOrder"
-  }
+  "image": "https://example.com/og-image.png",
+  "telephone": "+66-53-000-000",
+  "isAccessibleForFree": false,
+  "publicAccess": true,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "88 Mae Rim Road",
+    "addressLocality": "Chiang Mai",
+    "postalCode": "50180",
+    "addressCountry": "TH"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "08:30", "closes": "17:30" }
+  ]
 }
   </script>
 
   <!-- Facebook (share and ad preview card) -->
-  <meta property="og:type" content="product">
-  <meta property="og:site_name" content="Halo Vision">
-  <meta property="og:title" content="[FB PAGE] Halo Vision">
-  <meta property="og:description" content="This is the version served to Facebook&#39;s bot.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Verdant Grove Botanical Garden">
+  <meta property="og:title" content="Verdant Grove Botanical Garden — Chiang Mai">
+  <meta property="og:description" content="Glasshouses, an orchid house, lotus ponds and forest trails across 40 acres. Open Tuesday to Sunday. Book tickets online.">
   <meta property="og:url" content="https://example.com/">
-  <meta property="og:image" content="https://picsum.photos/1200/630">
+  <meta property="og:image" content="https://example.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1126140270304659');
-  </script>
-  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1126140270304659&ev=PageView&noscript=1"></noscript>
-  <!-- End Meta Pixel Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
+  <style>
+    /* ===== Variables ===== */
+    :root {
+      --bg: #f6f4ec;
+      --surface: #ffffff;
+      --moss: #1f3a2b;
+      --leaf: #3f7a4f;
+      --sage: #dfe8d8;
+      --bloom: #d96c75;
+      --sun: #e9b949;
+      --ink: #1b2a21;
+      --muted: #66756a;
+      --line: #dcdccf;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(31, 58, 43, 0.09);
+      --font-head: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Inter", system-ui, sans-serif;
+    }
 
-  <link rel="stylesheet" href="/styles.css">
+    /* ===== Base ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.1; }
+    .container { width: min(1140px, 92%); margin-inline: auto; }
+    .section { padding: 96px 0; }
+    .section__head { text-align: center; max-width: 620px; margin: 0 auto 48px; }
+    .section__head h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 10px; }
+    .section__head p { color: var(--muted); }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: 0.16em;
+      font-size: 0.76rem; font-weight: 600; color: var(--leaf); margin-bottom: 10px;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-block; padding: 13px 26px; border-radius: 999px;
+      font-weight: 600; transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--primary { background: var(--moss); color: var(--bg); }
+    .btn--primary:hover { background: var(--leaf); }
+    .btn--light { background: var(--bg); color: var(--moss); }
+    .btn--outline { border: 1.5px solid currentColor; }
+    .btn--block { width: 100%; }
+
+    /* ===== Header ===== */
+    .header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      color: var(--bg); transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    .header.scrolled {
+      background: rgba(246, 244, 236, 0.92); color: var(--ink);
+      backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(31, 58, 43, 0.08);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .logo { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .nav__links { display: flex; gap: 30px; font-weight: 500; }
+    .nav__links a { opacity: 0.85; transition: opacity 0.2s; }
+    .nav__links a:hover { opacity: 1; }
+    .nav__right { display: flex; align-items: center; gap: 14px; }
+    .header .btn--light { padding: 10px 20px; }
+    .header.scrolled .btn--light { background: var(--moss); color: var(--bg); }
+    .menu-toggle { display: none; font-size: 1.5rem; }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative; min-height: 100vh; display: grid; align-items: end;
+      padding: 140px 0 80px; color: var(--bg); overflow: hidden;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(233, 185, 73, 0.35), transparent 50%),
+        linear-gradient(170deg, #2f5a3e 0%, #1f3a2b 55%, #142619 100%);
+    }
+    .hero__leaves { position: absolute; inset: 0; pointer-events: none; }
+    .leaf {
+      position: absolute; top: -40px; font-size: 1.6rem; opacity: 0.8;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(540deg) translateX(80px); }
+    }
+    .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 38%; }
+    .hero__inner { position: relative; z-index: 2; }
+    .hero h1 { font-size: clamp(3rem, 8vw, 6rem); max-width: 12ch; margin-bottom: 18px; }
+    .hero p { font-size: 1.15rem; max-width: 50ch; opacity: 0.9; margin-bottom: 32px; }
+    .hero__cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero .eyebrow { color: var(--sun); }
+    .stats { display: flex; gap: 48px; margin-top: 56px; flex-wrap: wrap; }
+    .stat strong { display: block; font-family: var(--font-head); font-size: 2.6rem; line-height: 1; }
+    .stat span { font-size: 0.85rem; opacity: 0.8; }
+
+    /* ===== Explore (gardens) ===== */
+    .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+    .chip {
+      padding: 9px 20px; border-radius: 999px; border: 1.5px solid var(--line);
+      font-weight: 500; transition: all 0.2s;
+    }
+    .chip:hover { border-color: var(--leaf); }
+    .chip.active { background: var(--moss); border-color: var(--moss); color: var(--bg); }
+    .gardens { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .garden-card {
+      background: var(--surface); border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); transition: transform 0.25s; animation: fadeUp 0.4s both;
+      text-align: left; display: flex; flex-direction: column;
+    }
+    .garden-card:hover { transform: translateY(-6px); }
+    .garden-card__img { height: 170px; display: grid; place-items: center; font-size: 4.2rem; }
+    .garden-card__body { padding: 20px 22px 24px; }
+    .garden-card h3 { font-size: 1.6rem; margin-bottom: 4px; }
+    .garden-card p { color: var(--muted); font-size: 0.92rem; }
+    .tag {
+      display: inline-block; margin-top: 14px; padding: 4px 12px; border-radius: 999px;
+      background: var(--sage); color: var(--moss); font-size: 0.76rem; font-weight: 600;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
+
+    /* ===== Bloom calendar ===== */
+    .bloom { background: var(--sage); }
+    .months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-bottom: 36px; }
+    .month {
+      padding: 10px 0; border-radius: 10px; font-weight: 600; font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.6); transition: all 0.2s;
+    }
+    .month:hover { background: var(--surface); }
+    .month.active { background: var(--moss); color: var(--bg); }
+    .month.now { box-shadow: inset 0 0 0 2px var(--bloom); }
+    .blooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .flower {
+      background: var(--surface); border-radius: var(--radius); padding: 20px;
+      display: flex; align-items: center; gap: 14px; animation: fadeUp 0.35s both;
+    }
+    .flower__icon { font-size: 2.2rem; }
+    .flower strong { display: block; }
+    .flower span { font-size: 0.85rem; color: var(--muted); }
+    .bloom__empty { text-align: center; color: var(--muted); grid-column: 1 / -1; }
+
+    /* ===== Events ===== */
+    .events { display: grid; gap: 16px; max-width: 860px; margin: 0 auto; }
+    .event {
+      display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 24px;
+      background: var(--surface); border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--shadow);
+    }
+    .event__date {
+      text-align: center; background: var(--sage); border-radius: 12px; padding: 10px 0; color: var(--moss);
+    }
+    .event__date strong { display: block; font-family: var(--font-head); font-size: 2rem; line-height: 1; }
+    .event__date span { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+    .event h3 { font-size: 1.45rem; }
+    .event p { color: var(--muted); font-size: 0.9rem; }
+    .event .btn { padding: 9px 18px; font-size: 0.9rem; }
+    .event .btn.going { background: var(--leaf); color: var(--bg); border-color: var(--leaf); }
+
+    /* ===== Tickets ===== */
+    .tickets { background: var(--moss); color: var(--bg); }
+    .tickets .section__head p, .tickets .eyebrow { color: #b9cdb9; }
+    .tickets__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+    .ticket-types { display: grid; gap: 14px; }
+    .ticket {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius); padding: 18px 22px;
+    }
+    .ticket strong { display: block; font-size: 1.05rem; }
+    .ticket small { color: #b9cdb9; }
+    .stepper { display: flex; align-items: center; gap: 12px; }
+    .stepper button {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12); font-size: 1.1rem; transition: background 0.2s;
+    }
+    .stepper button:hover { background: rgba(255, 255, 255, 0.25); }
+    .stepper output { min-width: 18px; text-align: center; font-weight: 600; }
+    .summary { background: var(--bg); color: var(--ink); border-radius: var(--radius); padding: 28px; }
+    .summary h3 { font-size: 1.8rem; margin-bottom: 16px; }
+    .summary label { display: grid; gap: 6px; font-size: 0.9rem; font-weight: 500; margin-bottom: 16px; }
+    .summary input[type="date"] {
+      font: inherit; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface);
+    }
+    .summary__lines { list-style: none; border-top: 1px solid var(--line); margin-bottom: 14px; }
+    .summary__lines li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+    .summary__lines .empty { color: var(--muted); justify-content: center; }
+    .summary__total { display: flex; justify-content: space-between; font-size: 1.2rem; margin-bottom: 18px; }
+    .summary__note { font-size: 0.82rem; color: var(--muted); margin-top: 12px; min-height: 1.2em; }
+    .summary__note.error { color: #b4473a; }
+
+    /* ===== Visit ===== */
+    .visit__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .info-card { background: var(--surface); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+    .info-card h3 { font-size: 1.8rem; margin-bottom: 12px; }
+    .info-list { list-style: none; }
+    .info-list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .info-list li span:first-child { color: var(--muted); }
+    .status { margin-top: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+    .status.open { color: var(--leaf); }
+    .status.closed { color: #b4473a; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+    .faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+    .faq summary::after { content: "+"; font-size: 1.3rem; color: var(--leaf); transition: transform 0.2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { color: var(--muted); margin-top: 8px; font-size: 0.94rem; }
+
+    /* ===== Newsletter ===== */
+    .newsletter { background: var(--sage); text-align: center; padding: 72px 0; }
+    .newsletter h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 8px; }
+    .newsletter p { color: var(--muted); margin-bottom: 24px; }
+    .newsletter form { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; }
+    .newsletter input {
+      flex: 1; font: inherit; padding: 13px 18px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: var(--surface);
+    }
+    .newsletter input:focus { outline: none; border-color: var(--leaf); }
+    .newsletter .msg { margin-top: 12px; min-height: 1.2em; font-size: 0.9rem; }
+
+    /* ===== Footer ===== */
+    .footer { background: #142619; color: #b9cdb9; padding: 36px 0; }
+    .footer__inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer .logo { color: var(--bg); font-size: 1.4rem; }
+
+    /* ===== Toast ===== */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 120px);
+      background: var(--moss); color: var(--bg); padding: 12px 22px; border-radius: 999px;
+      box-shadow: var(--shadow); z-index: 120; transition: transform 0.35s ease;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .tickets__grid, .visit__grid { grid-template-columns: 1fr; }
+      .months { grid-template-columns: repeat(6, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .menu-toggle { display: block; }
+      .header .btn--light { display: none; }
+      .nav__links {
+        position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: var(--bg); color: var(--ink); max-height: 0; overflow: hidden;
+        transition: max-height 0.3s; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+      }
+      .nav__links.open { max-height: 320px; }
+      .nav__links a { padding: 16px 4%; opacity: 1; }
+      .event { grid-template-columns: 70px 1fr; }
+      .event .btn { grid-column: 1 / -1; }
+      .newsletter form { flex-direction: column; }
+      .section { padding: 72px 0; }
+      .stats { gap: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .leaf { display: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
-<body data-visitor="facebook" style="--frame:#1f2330">
-  <nav class="nav">
-    <a href="#" class="logo">Halo Vision</a>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#demo">Demo</a>
-      <a href="#specs">Specs</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <a href="#preorder" class="btn btn-small">Pre-order</a>
-  </nav>
+<body>
 
-  <header class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">Introducing Halo Vision</p>
-      <h1>AI glasses that see what you see.</h1>
-      <p class="lead">Halo Vision are lightweight smart glasses with a built-in AI assistant. Translate, identify, remember and navigate without reaching for your phone.</p>
-      <div class="hero-cta">
-        <a href="#preorder" class="btn">Pre-order — $399</a>
-        <a href="#demo" class="btn btn-ghost">Try the demo</a>
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#home" class="logo">🌿 Verdant Grove</a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#explore">Explore</a>
+        <a href="#bloom">In Bloom</a>
+        <a href="#events">Events</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="nav__right">
+        <a href="#tickets" class="btn btn--light">Book tickets</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
       </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg class="glasses" viewBox="0 0 400 160">
-  <defs>
-    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5eead4" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#8b5cf6" stop-opacity=".35"/>
-    </linearGradient>
-  </defs>
-  <path class="frame" d="M8 52 L40 46 M392 52 L360 46" stroke-width="8" stroke-linecap="round" fill="none"/>
-  <rect class="frame" x="36" y="36" width="140" height="96" rx="38" stroke-width="10" fill="url(#lens)"/>
-  <rect class="frame" x="224" y="36" width="140" height="96" rx="38" stroke-width="10" fill="url(#lens)"/>
-  <path class="frame" d="M176 66 Q200 48 224 66" stroke-width="9" fill="none"/>
-        <circle cx="352" cy="50" r="3.5" class="cam"/>
-      </svg>
-      <div class="hud"><span class="hud-dot"></span><span id="hud-line">Soupe à l’oignon → French onion soup</span></div>
     </div>
   </header>
 
-  <main>
-    <section id="features" class="section">
-      <h2>Your assistant, in your line of sight</h2>
-      <div class="features">
-        
-        <article class="feature">
-          <div class="icon">文A</div>
-          <h3>Live translation</h3>
-          <p>Hear and read 40 languages translated in real time, shown as subtitles in your lens.</p>
-        </article>
-        <article class="feature">
-          <div class="icon">◎</div>
-          <h3>Visual search</h3>
-          <p>Look at a plant, landmark or product and ask “what is this?” to get an instant answer.</p>
-        </article>
-        <article class="feature">
-          <div class="icon">✦</div>
-          <h3>Memory recall</h3>
-          <p>Ask “where did I park?” or “what was that person’s name?” and Halo reminds you.</p>
-        </article>
-        <article class="feature">
-          <div class="icon">➤</div>
-          <h3>Heads-up directions</h3>
-          <p>Turn-by-turn arrows float in your view so you never have to look down at a map.</p>
-        </article>
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="home">
+    <div class="hero__leaves" id="leaves" aria-hidden="true"></div>
+    <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#2a4d36" d="M0,224L80,197C160,171,320,117,480,122.7C640,128,800,192,960,197.3C1120,203,1280,149,1360,122.7L1440,96L1440,320L0,320Z"></path>
+      <path fill="#1a3324" d="M0,288L120,261C240,235,480,181,720,186.7C960,192,1200,256,1320,288L1440,320L0,320Z"></path>
+    </svg>
+    <div class="container hero__inner">
+      <p class="eyebrow">Botanical garden · Chiang Mai</p>
+      <h1>Where every path leads somewhere green.</h1>
+      <p>Wander 40 acres of glasshouses, orchid collections, lotus ponds and shaded forest trails at the foot of Doi Suthep.</p>
+      <div class="hero__cta">
+        <a href="#tickets" class="btn btn--light">Plan your visit</a>
+        <a href="#explore" class="btn btn--outline">Explore the gardens</a>
       </div>
-    </section>
-
-    
-    <section id="demo" class="section demo">
-      <div>
-        <h2>See it in action</h2>
-        <p class="muted">Pick a moment and see what appears in the lens.</p>
-        <div class="scenarios">
-          
-          <button class="scenario active" data-says="Translate this menu" data-answer="Soupe à l’oignon → French onion soup
-Canard confit → Slow-cooked duck leg
-Tarte Tatin → Caramelised apple tart">Translate a menu</button>
-          <button class="scenario" data-says="What plant is this?" data-answer="Monstera deliciosa (Swiss cheese plant)
-Light: bright, indirect
-Water: once a week">Identify a plant</button>
-          <button class="scenario" data-says="Where did I leave my keys?" data-answer="Last seen 9:14 am
-On the kitchen counter, next to the fruit bowl">Find my keys</button>
-          <button class="scenario" data-says="Take me to the nearest café" data-answer="➤ Bean There Café · 4 min walk
-Turn left in 50 m onto Park Street">Walk to the café</button>
-        </div>
+      <div class="stats">
+        <div class="stat"><strong data-count="40">0</strong><span>acres of gardens</span></div>
+        <div class="stat"><strong data-count="3200">0</strong><span>plant species</span></div>
+        <div class="stat"><strong data-count="12">0</strong><span>themed gardens</span></div>
       </div>
-      <div class="lens-view">
-        <div class="lens-label" id="lens-label">You say: “Translate this menu”</div>
-        <div class="lens-output" id="lens-output" aria-live="polite">Soupe à l’oignon → French onion soup
-Canard confit → Slow-cooked duck leg
-Tarte Tatin → Caramelised apple tart</div>
+    </div>
+  </section>
+
+  <!-- ===== Explore ===== -->
+  <section class="section" id="explore">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Explore</p>
+        <h2>Gardens to wander</h2>
+        <p>From misty glasshouses to sunny meadows, there's a garden for every kind of walk.</p>
       </div>
-    </section>
-
-    <section id="specs" class="section">
-      <h2>Specs</h2>
-      <dl class="specs">
-        <div><dt>Weight</dt><dd>42 g</dd></div>
-        <div><dt>Display</dt><dd>Micro-LED, both lenses</dd></div>
-        <div><dt>Camera</dt><dd>12 MP, with privacy light</dd></div>
-        <div><dt>Battery</dt><dd>Up to 8 hours, 30 hours with case</dd></div>
-        <div><dt>Audio</dt><dd>Open-ear speakers, 4 microphones</dd></div>
-        <div><dt>AI</dt><dd>On-device model with optional cloud mode</dd></div>
-        <div><dt>Connectivity</dt><dd>Bluetooth 5.4, Wi-Fi 7</dd></div>
-        <div><dt>Lenses</dt><dd>Prescription-ready</dd></div>
-      </dl>
-    </section>
-
-    <section id="preorder" class="section preorder">
-      <div class="preorder-art" aria-hidden="true">
-        <svg class="glasses small" viewBox="0 0 400 160">
-  <defs>
-    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5eead4" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#8b5cf6" stop-opacity=".35"/>
-    </linearGradient>
-  </defs>
-  <path class="frame" d="M8 52 L40 46 M392 52 L360 46" stroke-width="8" stroke-linecap="round" fill="none"/>
-  <rect class="frame" x="36" y="36" width="140" height="96" rx="38" stroke-width="10" fill="url(#lens)"/>
-  <rect class="frame" x="224" y="36" width="140" height="96" rx="38" stroke-width="10" fill="url(#lens)"/>
-  <path class="frame" d="M176 66 Q200 48 224 66" stroke-width="9" fill="none"/></svg>
+      <div class="filters" id="gardenFilters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="indoor">Indoor</button>
+        <button class="chip" data-filter="water">Water</button>
+        <button class="chip" data-filter="trail">Trails</button>
+        <button class="chip" data-filter="family">Family</button>
       </div>
-      <div>
-        <h2>Pre-order Halo Vision</h2>
-        <p class="price">$399</p>
-        
-        <p class="muted">Choose a frame colour: <strong id="colour-name">Midnight</strong></p>
-        <div class="swatches">
-          
-          <button class="swatch active" style="--c:#1f2330" data-name="Midnight" aria-label="Midnight"></button>
-          <button class="swatch" style="--c:#c9a66b" data-name="Sand" aria-label="Sand"></button>
-          <button class="swatch" style="--c:#e5e7eb" data-name="Frost" aria-label="Frost"></button>
-          <button class="swatch" style="--c:#7c3aed" data-name="Violet" aria-label="Violet"></button>
-        </div>
-        <button class="btn" id="reserve" data-ev="InitiateCheckout" data-label="reserve">Reserve my pair</button>
-        <p class="note" id="reserve-note" hidden>This is a mock-up. No order was placed.</p>
+      <div class="gardens" id="gardenGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== In Bloom ===== -->
+  <section class="section bloom" id="bloom">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Bloom calendar</p>
+        <h2>What's flowering in <span id="bloomMonth">this month</span></h2>
+        <p>Pick a month to see what will be at its best. The current month is outlined.</p>
       </div>
-    </section>
+      <div class="months" id="months"></div>
+      <div class="blooms" id="blooms"></div>
+    </div>
+  </section>
 
-    <section id="faq" class="section">
-      <h2>Questions</h2>
-      
-      <details>
-        <summary>Does it work with prescription lenses?</summary>
-        <p>Yes. Halo Vision frames accept prescription lenses from any optician.</p>
-      </details>
-      <details>
-        <summary>Is the camera always recording?</summary>
-        <p>No. The camera only turns on when you ask, and a light on the frame shows others when it is active.</p>
-      </details>
-      <details>
-        <summary>Do I need a phone?</summary>
-        <p>Most features run on the glasses. A phone is needed for setup, updates and cloud mode.</p>
-      </details>
-    </section>
-  </main>
+  <!-- ===== Events ===== -->
+  <section class="section" id="events">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">What's on</p>
+        <h2>Upcoming events</h2>
+      </div>
+      <div class="events" id="eventList"></div>
+    </div>
+  </section>
 
+  <!-- ===== Tickets ===== -->
+  <section class="section tickets" id="tickets">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Tickets</p>
+        <h2>Book your visit</h2>
+        <p>Save 10% when you book online. Children under 3 visit free.</p>
+      </div>
+      <div class="tickets__grid">
+        <div class="ticket-types" id="ticketTypes"></div>
+        <aside class="summary">
+          <h3>Your visit</h3>
+          <label>
+            Visit date
+            <input type="date" id="visitDate">
+          </label>
+          <ul class="summary__lines" id="summaryLines"></ul>
+          <div class="summary__total"><span>Total</span><strong id="summaryTotal">฿0</strong></div>
+          <button class="btn btn--primary btn--block" id="bookBtn">Book tickets</button>
+          <p class="summary__note" id="bookNote"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Visit ===== -->
+  <section class="section" id="visit">
+    <div class="container visit__grid">
+      <div class="info-card">
+        <p class="eyebrow">Plan your visit</p>
+        <h3>Hours &amp; location</h3>
+        <ul class="info-list">
+          <li><span>Tuesday – Sunday</span><span>8:30 – 17:30</span></li>
+          <li><span>Monday</span><span>Closed</span></li>
+          <li><span>Last entry</span><span>16:30</span></li>
+          <li><span>Address</span><span>88 Mae Rim Road, Chiang Mai</span></li>
+        </ul>
+        <p class="status" id="openStatus"></p>
+      </div>
+      <div class="faq">
+        <p class="eyebrow">Good to know</p>
+        <h3 style="font-size:1.8rem;margin-bottom:8px">Frequently asked</h3>
+        <details>
+          <summary>How long does a visit take?</summary>
+          <p>Most visitors spend 2–3 hours. If you want to walk the full forest trail, allow half a day.</p>
+        </details>
+        <details>
+          <summary>Is the garden wheelchair accessible?</summary>
+          <p>Yes. The main loop, glasshouses and café are step-free, and wheelchairs can be borrowed free at the entrance.</p>
+        </details>
+        <details>
+          <summary>Can I bring my dog?</summary>
+          <p>Only assistance dogs are allowed, to protect the plant collections and wildlife.</p>
+        </details>
+        <details>
+          <summary>Is there parking?</summary>
+          <p>Yes, free parking for 200 cars, plus a shuttle from Chiang Mai old town every hour.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Newsletter ===== -->
+  <section class="newsletter">
+    <div class="container">
+      <h2>Get the bloom report</h2>
+      <p>A short monthly email on what's flowering and what's on.</p>
+      <form id="newsletterForm" novalidate>
+        <input type="email" id="newsletterEmail" placeholder="you@example.com" aria-label="Email address">
+        <button class="btn btn--primary" type="submit">Subscribe</button>
+      </form>
+      <p class="msg" id="newsletterMsg"></p>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
   <footer class="footer">
-    <p>© Halo Vision — a mock-up product page.</p>
+    <div class="container footer__inner">
+      <p class="logo">🌿 Verdant Grove</p>
+      <p>© <span id="year"></span> Verdant Grove Botanical Garden. Mockup only.</p>
+    </div>
   </footer>
 
-  <script src="/app.js"></script>
-  <script src="/track.js"></script>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== Data =====
+    const GARDENS = [
+      { name: "Tropical Glasshouse", emoji: "🌴", tags: ["indoor"], color: "#d8ead2", desc: "Rainforest giants, waterfalls and misty canopy walkways under glass." },
+      { name: "Orchid House", emoji: "🌸", tags: ["indoor"], color: "#f6dde0", desc: "Over 600 orchid species, many native to the northern Thai hills." },
+      { name: "Lotus Pond", emoji: "🪷", tags: ["water", "family"], color: "#e2ecf2", desc: "A wooden boardwalk over pink and white lotus. Best in the early morning." },
+      { name: "Bamboo Forest Trail", emoji: "🎋", tags: ["trail"], color: "#e4ead2", desc: "A 2 km shaded loop through towering bamboo groves." },
+      { name: "Cactus & Succulent Dome", emoji: "🌵", tags: ["indoor", "family"], color: "#f3ecd6", desc: "Desert plants from five continents in a warm, dry dome." },
+      { name: "Children's Garden", emoji: "🐞", tags: ["family"], color: "#fbe7cf", desc: "Hands-on planting beds, a bug hotel and a splash area for little ones." },
+      { name: "Waterfall Ravine", emoji: "💧", tags: ["water", "trail"], color: "#dbeae6", desc: "Ferns and mosses line a cool stream that drops into a rocky pool." },
+      { name: "Herb & Spice Garden", emoji: "🌿", tags: ["family"], color: "#e5eedb", desc: "Lemongrass, galangal, Thai basil and more. Touch and smell encouraged." },
+    ];
+
+    const TAG_LABELS = { indoor: "Indoor", water: "Water", trail: "Trail", family: "Family" };
+
+    // Months are 0–11
+    const BLOOMS = [
+      { name: "Thai Sakura", emoji: "🌸", where: "Hillside Walk", months: [0, 1] },
+      { name: "Sunflowers", emoji: "🌻", where: "Meadow", months: [10, 11, 0] },
+      { name: "Golden Shower Tree", emoji: "💛", where: "Main Avenue", months: [2, 3, 4] },
+      { name: "Lotus", emoji: "🪷", where: "Lotus Pond", months: [5, 6, 7, 8, 9] },
+      { name: "Frangipani", emoji: "🤍", where: "Temple Garden", months: [2, 3, 4, 5] },
+      { name: "Orchids", emoji: "💜", where: "Orchid House", months: [0, 1, 2, 9, 10, 11] },
+      { name: "Bougainvillea", emoji: "🌺", where: "Entrance Pergola", months: [11, 0, 1, 2, 3] },
+      { name: "Water Lilies", emoji: "💠", where: "Waterfall Ravine", months: [4, 5, 6, 7, 8] },
+      { name: "Marigolds", emoji: "🧡", where: "Festival Beds", months: [9, 10, 11] },
+      { name: "Siam Tulip", emoji: "🌷", where: "Meadow", months: [6, 7, 8] },
+    ];
+
+    const EVENTS = [
+      { day: 6, month: "Dec", title: "Winter Flower Festival", desc: "Sunflower fields, live music and night lights on the main avenue." },
+      { day: 13, month: "Dec", title: "Guided Orchid Walk", desc: "A 90-minute tour with our head horticulturist. Max 20 people." },
+      { day: 20, month: "Dec", title: "Kids' Bug Hunt", desc: "Magnifying glasses at the ready in the Children's Garden. Ages 4–10." },
+      { day: 10, month: "Jan", title: "Sunrise Yoga by the Lotus Pond", desc: "Gentle yoga at 6:30 am, followed by herbal tea." },
+    ];
+
+    const TICKETS = [
+      { id: "adult", name: "Adult", note: "Ages 18–59", price: 200 },
+      { id: "child", name: "Child", note: "Ages 3–17", price: 80 },
+      { id: "senior", name: "Senior", note: "Ages 60+", price: 100 },
+      { id: "family", name: "Family pass", note: "2 adults + 2 children", price: 480 },
+    ];
+
+    const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTH_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    // ===== Helpers =====
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+    const baht = (n) => `฿${n.toLocaleString()}`;
+
+    function toast(message) {
+      const el = $("#toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    // ===== Header =====
+    const onScroll = () => $("#header").classList.toggle("scrolled", window.scrollY > 40);
+    window.addEventListener("scroll", onScroll);
+    onScroll();
+    $("#menuToggle").addEventListener("click", () => $("#navLinks").classList.toggle("open"));
+    $$("#navLinks a").forEach((a) => a.addEventListener("click", () => $("#navLinks").classList.remove("open")));
+
+    // ===== Falling leaves =====
+    const leafChars = ["🍃", "🌿", "🍂", "🌸"];
+    for (let i = 0; i < 14; i++) {
+      const leaf = document.createElement("span");
+      leaf.className = "leaf";
+      leaf.textContent = leafChars[i % leafChars.length];
+      leaf.style.left = `${Math.random() * 100}%`;
+      leaf.style.animationDuration = `${10 + Math.random() * 10}s`;
+      leaf.style.animationDelay = `${-Math.random() * 20}s`;
+      leaf.style.fontSize = `${1 + Math.random() * 1.2}rem`;
+      $("#leaves").appendChild(leaf);
+    }
+
+    // ===== Count-up stats (when hero is visible) =====
+    function countUp(el) {
+      const target = Number(el.dataset.count);
+      const start = performance.now();
+      const duration = 1400;
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    $$("[data-count]").forEach(countUp);
+
+    // ===== Gardens + filter =====
+    function renderGardens(filter = "all") {
+      const list = filter === "all" ? GARDENS : GARDENS.filter((g) => g.tags.includes(filter));
+      $("#gardenGrid").innerHTML = list.map((g, i) => `
+        <article class="garden-card" style="animation-delay:${i * 60}ms">
+          <div class="garden-card__img" style="background:${g.color}">${g.emoji}</div>
+          <div class="garden-card__body">
+            <h3>${g.name}</h3>
+            <p>${g.desc}</p>
+            ${g.tags.map((t) => `<span class="tag">${TAG_LABELS[t]}</span>`).join(" ")}
+          </div>
+        </article>`).join("");
+    }
+    $("#gardenFilters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      $$(".chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      renderGardens(chip.dataset.filter);
+    });
+
+    // ===== Bloom calendar =====
+    const currentMonth = new Date().getMonth();
+    $("#months").innerHTML = MONTH_NAMES.map((m, i) =>
+      `<button class="month${i === currentMonth ? " now" : ""}" data-m="${i}">${m}</button>`).join("");
+
+    function renderBlooms(month) {
+      $$(".month").forEach((b) => b.classList.toggle("active", Number(b.dataset.m) === month));
+      $("#bloomMonth").textContent = MONTH_FULL[month];
+      const list = BLOOMS.filter((b) => b.months.includes(month));
+      $("#blooms").innerHTML = list.length
+        ? list.map((b, i) => `
+            <div class="flower" style="animation-delay:${i * 50}ms">
+              <span class="flower__icon">${b.emoji}</span>
+              <div><strong>${b.name}</strong><span>${b.where}</span></div>
+            </div>`).join("")
+        : `<p class="bloom__empty">A quieter month for flowers, but the glasshouses are always green.</p>`;
+    }
+    $("#months").addEventListener("click", (e) => {
+      const btn = e.target.closest(".month");
+      if (btn) renderBlooms(Number(btn.dataset.m));
+    });
+
+    // ===== Events =====
+    $("#eventList").innerHTML = EVENTS.map((ev, i) => `
+      <article class="event">
+        <div class="event__date"><strong>${ev.day}</strong><span>${ev.month}</span></div>
+        <div><h3>${ev.title}</h3><p>${ev.desc}</p></div>
+        <button class="btn btn--outline" data-i="${i}">Interested</button>
+      </article>`).join("");
+    $("#eventList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const going = btn.classList.toggle("going");
+      btn.textContent = going ? "✓ Saved" : "Interested";
+      if (going) toast(`Saved "${EVENTS[btn.dataset.i].title}"`);
+    });
+
+    // ===== Tickets =====
+    const qty = Object.fromEntries(TICKETS.map((t) => [t.id, 0]));
+    $("#ticketTypes").innerHTML = TICKETS.map((t) => `
+      <div class="ticket">
+        <div><strong>${t.name} · ${baht(t.price)}</strong><small>${t.note}</small></div>
+        <div class="stepper">
+          <button data-id="${t.id}" data-d="-1" aria-label="Fewer ${t.name} tickets">−</button>
+          <output id="qty-${t.id}">0</output>
+          <button data-id="${t.id}" data-d="1" aria-label="More ${t.name} tickets">+</button>
+        </div>
+      </div>`).join("");
+
+    function renderSummary() {
+      const lines = TICKETS.filter((t) => qty[t.id] > 0);
+      let subtotal = 0;
+      $("#summaryLines").innerHTML = lines.length
+        ? lines.map((t) => {
+            const line = t.price * qty[t.id];
+            subtotal += line;
+            return `<li><span>${qty[t.id]} × ${t.name}</span><span>${baht(line)}</span></li>`;
+          }).join("") + `<li><span>Online discount (10%)</span><span>−${baht(Math.round(subtotal * 0.1))}</span></li>`
+        : `<li class="empty">No tickets selected yet</li>`;
+      $("#summaryTotal").textContent = baht(Math.round(subtotal * 0.9));
+      TICKETS.forEach((t) => ($(`#qty-${t.id}`).textContent = qty[t.id]));
+    }
+    $("#ticketTypes").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-d]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      qty[id] = Math.max(0, Math.min(20, qty[id] + Number(btn.dataset.d)));
+      renderSummary();
+    });
+
+    // Date picker: from today, no Mondays
+    const dateInput = $("#visitDate");
+    const toISO = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const firstOpen = new Date();
+    if (firstOpen.getDay() === 1) firstOpen.setDate(firstOpen.getDate() + 1);
+    dateInput.min = toISO(new Date());
+    dateInput.value = toISO(firstOpen);
+
+    $("#bookBtn").addEventListener("click", () => {
+      const note = $("#bookNote");
+      const total = TICKETS.reduce((n, t) => n + qty[t.id], 0);
+      const date = dateInput.value ? new Date(dateInput.value + "T00:00") : null;
+      note.className = "summary__note error";
+      if (!total) return (note.textContent = "Please add at least one ticket.");
+      if (!date) return (note.textContent = "Please choose a visit date.");
+      if (date.getDay() === 1) return (note.textContent = "We're closed on Mondays. Please pick another day.");
+      note.className = "summary__note";
+      note.textContent = `Booked for ${date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}. A confirmation would be emailed in the real site.`;
+      toast("🎟️ Tickets booked!");
+      TICKETS.forEach((t) => (qty[t.id] = 0));
+      renderSummary();
+    });
+
+    // ===== Open / closed status =====
+    function updateStatus() {
+      const now = new Date();
+      const h = now.getHours() + now.getMinutes() / 60;
+      const isMonday = now.getDay() === 1;
+      const open = !isMonday && h >= 8.5 && h < 17.5;
+      const el = $("#openStatus");
+      el.className = `status ${open ? "open" : "closed"}`;
+      el.textContent = open
+        ? "Open now · closes at 17:30"
+        : isMonday ? "Closed today · open tomorrow from 8:30" : "Closed now · opens at 8:30";
+    }
+
+    // ===== Newsletter =====
+    $("#newsletterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = $("#newsletterEmail").value.trim();
+      const msg = $("#newsletterMsg");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.style.color = "#b4473a";
+        msg.textContent = "Please enter a valid email address.";
+        return;
+      }
+      msg.style.color = "var(--leaf)";
+      msg.textContent = "Thanks! Your first bloom report arrives next month 🌼";
+      e.target.reset();
+    });
+
+    // ===== Init =====
+    renderGardens();
+    renderBlooms(currentMonth);
+    renderSummary();
+    updateStatus();
+    $("#year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
